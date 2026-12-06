@@ -1,0 +1,12 @@
+# Local model weights & binaries
+*.gguf
+*.bin
+*.safetensors
+models/
+llama.cpp/
+
+# Logs & temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

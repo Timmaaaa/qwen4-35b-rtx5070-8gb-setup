@@ -1,0 +1,40 @@
+{
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "qwen4-fast",
+        "name": "Qwen4-35B-A3B Fast (~52.5 t/s, no thinking)",
+        "baseUrl": "http://127.0.0.1:8080/v1",
+        "envKey": "OPENAI_API_KEY",
+        "generationConfig": {
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        }
+      },
+      {
+        "id": "qwen4-think",
+        "name": "Qwen4-35B-A3B Deep Thinking (reasoning enabled)",
+        "baseUrl": "http://127.0.0.1:8080/v1",
+        "envKey": "OPENAI_API_KEY",
+        "generationConfig": {
+          "extra_body": {
+            "chat_template_kwargs": {
+              "enable_thinking": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "model": {
+    "name": "qwen4-fast"
+  }
+}
